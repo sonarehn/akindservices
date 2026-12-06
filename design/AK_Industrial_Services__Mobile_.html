@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AK Industrial Services — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e2dd92e5dd393ec2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#A73A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCE',
+        'on-secondary-container': '#5A1C00',
+        'tertiary': '#0F766E',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#1A1B23',
+        'inverse-on-surface': '#F0F0FB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-20">
+
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-container-lowest px-4">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary font-display text-title-md">
+            AK
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">AK Industrial</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Nagpur · 441501</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleMobileNav()" aria-label="Toggle menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Mobile Nav Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden border-t border-outline-variant py-3 flex-col gap-2">
+        <a href="#featured-brands" onclick="toggleMobileNav()" class="px-2 py-2 font-label text-label-lg text-on-surface">Featured Brands</a>
+        <a href="#categories" onclick="toggleMobileNav()" class="px-2 py-2 font-label text-label-lg text-on-surface">All 26+ Categories</a>
+        <a href="#capabilities" onclick="toggleMobileNav()" class="px-2 py-2 font-label text-label-lg text-on-surface">Engineering Services</a>
+        <a href="#contact" onclick="toggleMobileNav()" class="px-2 py-2 font-label text-label-lg text-on-surface">Contact &amp; Location</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Mobile Hero -->
+      <section class="border-b border-outline-variant bg-surface px-4 py-6 flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2 self-start rounded-full border border-outline-variant bg-surface-container-low px-3 py-1">
+          <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Authorized Industrial Dealer</span>
+        </div>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">Switchgear, cabling &amp; plant supply built for uptime</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Authorized stockist for 26+ OEMs—delivering LT/HT switchgear, cables, industrial lighting, fans, and safety gear from Kalmeshwar, Nagpur.</p>
+
+        <div class="rounded border border-outline-variant bg-surface-container-lowest p-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCex0QK8_JvWW3FrmLL1CRM1kwFr3AOhSKDeGqEsk14v9EakdiF3ki-Uw0GZSyXTrb53b_JWZ-_YGAMfcffHczX9oYR8EiAEVgmJW9xvIsy4lNdMU2Gw1MjLHYDDFcOZYfFV8B1RhgfrHbjTd-3-tiHz4eALjx6IyQkaqk9Z4LBlWsfcDuuHRc-xV-yLcwT7XrEYtSFyvsaMxx3PpjUn1sWU-cBVzoffs9dR9f3OlSlrUfXt70TR775JfQWlUtWkmUsPQ" alt="Industrial electrical switchgear cabinets and circuit breakers" class="w-full h-48 object-cover rounded-sm" data-stitch-original-src="2011a62bc6330e9f===../../images/hero_switchgear_facility.jpg">
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-2 border-t border-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">26+</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">OEM Brands</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">14</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Categories</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">441501</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Nagpur</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flagship Brands (Compact Mobile Stack) -->
+      <section id="featured-brands" class="px-4 py-8 border-b border-outline-variant bg-surface-container-low/50 flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">CORE PARTNERS</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Flagship electrical brands</h2>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <!-- Siemens -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-3 rounded border border-outline-variant bg-surface-container-lowest p-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Siemens</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-primary">Switchgear &amp; Controls</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">LT/HT</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Circuit breakers, contactors, transformers, motors, and power distribution.</p>
+            <footer class="pt-3 border-t border-outline-variant">
+              <button type="button" onclick="openQuoteModal(&#39;Siemens&#39;)" class="inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span data-design-text-token="label-lg">Inquire brand</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- L&T -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-3 rounded border border-outline-variant bg-surface-container-lowest p-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">L&amp;T (Lauritz Knudsen)</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-primary">Switchgear &amp; Automation</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">LV/MV</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Low &amp; medium voltage components, energy meters, and industrial automation.</p>
+            <footer class="pt-3 border-t border-outline-variant">
+              <button type="button" onclick="openQuoteModal(&#39;L&amp;T (Lauritz Knudsen)&#39;)" class="inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span data-design-text-token="label-lg">Inquire brand</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Polycab -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-3 rounded border border-outline-variant bg-surface-container-lowest p-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Polycab</h3>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-primary">Wires &amp; LT/HT Cables</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">XLPE</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Armoured power cables, control cables, instrumentation, and welding cables.</p>
+            <footer class="pt-3 border-t border-outline-variant">
+              <button type="button" onclick="openQuoteModal(&#39;Polycab&#39;)" class="inline-flex items-center gap-1 font-label text-label-lg text-primary">
+                <span data-design-text-token="label-lg">Inquire brand</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mobile Category Accordions (Replaces 14,000px card wall) -->
+      <section id="categories" class="px-4 py-8 border-b border-outline-variant bg-surface flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">ALL 26+ PARTNER BRANDS</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Browse by category</h2>
+        </div>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search brand (e.g. Omron, 3M, Bajaj)..." oninput="filterCatalogMobile(this.value)" class="w-full rounded-full border border-outline-variant bg-surface-container-lowest pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <!-- COMPONENT: accordion-group -->
+        <div id="mobile-catalog-accordion" data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-outline-variant rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          <details class="group catalog-item" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Switchgear, Fuses &amp; Power (7)</span>
+              <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="border-t border-outline-variant px-4 py-4 bg-surface-container-low/40 flex flex-wrap gap-2">
+              <button type="button" onclick="openQuoteModal(&#39;Siemens&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Siemens</button>
+              <button type="button" onclick="openQuoteModal(&#39;Schneider Electric&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Schneider</button>
+              <button type="button" onclick="openQuoteModal(&#39;L&amp;T&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">L&amp;T</button>
+              <button type="button" onclick="openQuoteModal(&#39;Panickker&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Panickker</button>
+              <button type="button" onclick="openQuoteModal(&#39;Smisen&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Smisen</button>
+              <button type="button" onclick="openQuoteModal(&#39;Mean Well&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Mean Well</button>
+              <button type="button" onclick="openQuoteModal(&#39;Anchor&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Anchor</button>
+            </div>
+          </details>
+
+          <details class="group catalog-item">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Cables, Conduits &amp; Tapes (6)</span>
+              <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="border-t border-outline-variant px-4 py-4 bg-surface-container-low/40 flex flex-wrap gap-2">
+              <button type="button" onclick="openQuoteModal(&#39;Polycab&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Polycab</button>
+              <button type="button" onclick="openQuoteModal(&#39;Lapp Cable&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Lapp Cable</button>
+              <button type="button" onclick="openQuoteModal(&#39;Finolex&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Finolex</button>
+              <button type="button" onclick="openQuoteModal(&#39;Flextube&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Flextube</button>
+              <button type="button" onclick="openQuoteModal(&#39;3M&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">3M Tapes</button>
+              <button type="button" onclick="openQuoteModal(&#39;Patani International&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Patani</button>
+            </div>
+          </details>
+
+          <details class="group catalog-item">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Fans, Cooling &amp; Lighting (8)</span>
+              <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="border-t border-outline-variant px-4 py-4 bg-surface-container-low/40 flex flex-wrap gap-2">
+              <button type="button" onclick="openQuoteModal(&#39;Bajaj&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Bajaj</button>
+              <button type="button" onclick="openQuoteModal(&#39;Crompton&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Crompton</button>
+              <button type="button" onclick="openQuoteModal(&#39;Almonard&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Almonard</button>
+              <button type="button" onclick="openQuoteModal(&#39;Powervent&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Powervent</button>
+              <button type="button" onclick="openQuoteModal(&#39;Hicool&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Hicool</button>
+              <button type="button" onclick="openQuoteModal(&#39;Usha&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Usha</button>
+              <button type="button" onclick="openQuoteModal(&#39;Surya Lighting&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Surya</button>
+              <button type="button" onclick="openQuoteModal(&#39;Utkarsh India&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Utkarsh Poles</button>
+            </div>
+          </details>
+
+          <details class="group catalog-item">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Sensors, Lab &amp; Telecom (6)</span>
+              <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="border-t border-outline-variant px-4 py-4 bg-surface-container-low/40 flex flex-wrap gap-2">
+              <button type="button" onclick="openQuoteModal(&#39;OMRON&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">OMRON</button>
+              <button type="button" onclick="openQuoteModal(&#39;Novotechnik&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Novotechnik</button>
+              <button type="button" onclick="openQuoteModal(&#39;Datalogic&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Datalogic</button>
+              <button type="button" onclick="openQuoteModal(&#39;Equiptronics&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Equiptronics</button>
+              <button type="button" onclick="openQuoteModal(&#39;Beetel&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Beetel</button>
+              <button type="button" onclick="openQuoteModal(&#39;Panasonic&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Panasonic</button>
+            </div>
+          </details>
+
+          <details class="group catalog-item">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Tools, Safety &amp; Security (5)</span>
+              <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="border-t border-outline-variant px-4 py-4 bg-surface-container-low/40 flex flex-wrap gap-2">
+              <button type="button" onclick="openQuoteModal(&#39;Stanley&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Stanley</button>
+              <button type="button" onclick="openQuoteModal(&#39;DeWalt&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">DeWalt</button>
+              <button type="button" onclick="openQuoteModal(&#39;H2 Safety&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">H2 Safety</button>
+              <button type="button" onclick="openQuoteModal(&#39;Hikvision&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Hikvision</button>
+              <button type="button" onclick="openQuoteModal(&#39;Global FIBC&#39;)" class="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1 font-label text-label-md text-on-surface">Global FIBC</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Capabilities & Contact -->
+      <section id="capabilities" class="px-4 py-8 border-b border-outline-variant bg-surface-container-low/40 flex flex-col gap-5">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Turnkey site &amp; BOM supply</h2>
+        <article class="rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrArNDlHeoaOnf4cYEMKaotHSZksAuIC-5_ZsuoLqcjO43Wcs32KIA4RGfZaVw9qMimVhudrsTysR_WnAPS-PPTpDB3QrvhigA2Dz1kX7QDsGCZsg4EqJJkUKMEchF64BeRs_Qp4efcY7p7viwQDXqAKSNcWn9RuRrohurXUgHyD9eONF3VX5zWZMA1Xyk0p-7VcwKuAtA-Ofl3zPuLoOAUyVnZqc2a-c9Fu_t-LoqJjHMM9Wkp6N1zu_tQ" alt="Industrial power cables organized in warehouse" class="w-full h-44 object-cover" data-stitch-original-src="9b1f5014e5d6aed1===../../images/cables_warehouse.jpg">
+          <div class="p-4 flex flex-col gap-2">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Multi-Brand Dispatch from Nagpur</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Consolidate switchgear, cables, tools, and safety equipment in one GST-compliant order.</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="contact" class="px-4 py-8 bg-inverse-surface text-inverse-on-surface flex flex-col gap-4">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-inverse-on-surface">AK Industrial Services</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-inverse-on-surface/80">
+          Beside Union Bank Of India, Katol Road, Kalmeshwar, Dist. Nagpur, Maharashtra 441501.
+        </p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-inverse-on-surface tabular-nums">Tel: +91-9225225181</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-inverse-on-surface/70 pt-2 border-t border-outline/30">© 2026 AK Industrial Services.</p>
+      </section>
+    </main>
+
+    <!-- Sticky Mobile Action Dock -->
+    <div class="fixed bottom-0 inset-x-0 z-40 border-t border-outline-variant bg-surface-container-lowest px-4 py-3 flex items-center gap-3">
+      <a href="tel:+919225225181" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 py-2.5 font-label text-label-lg text-on-surface tabular-nums">
+        <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">call</span>
+        <span>Call desk</span>
+      </a>
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuoteModal(&#39;Mobile Quick Quote&#39;)" class="flex-1 inline-flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Request quote</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Quote Modal -->
+  <div id="quote-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-on-surface/60" role="dialog" aria-modal="true">
+    <div class="w-full rounded-t-lg bg-surface-container-lowest p-5 flex flex-col gap-4 border-t border-outline-variant">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Request industrial quote</h3>
+        <button type="button" onclick="closeQuoteModal()" aria-label="Close" class="h-9 w-9 rounded-full border border-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="quote-form" onsubmit="submitQuote(event)" class="flex flex-col gap-3">
+        <input id="quote-brand" type="text" required class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+        <input id="quote-company" type="text" required placeholder="Company or Name" class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface">
+        <input id="quote-phone" type="tel" required placeholder="Phone (+91)" class="rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-mono-sm text-on-surface">
+        <textarea id="quote-notes" rows="2" placeholder="Part numbers or quantities..." class="rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-md text-on-surface"></textarea>
+        <button type="submit" class="w-full rounded-full bg-primary py-3 font-label text-label-lg text-on-primary">Submit quote request</button>
+      </form>
+      <div id="quote-success" class="hidden flex-col gap-3 py-3">
+        <p class="font-title text-title-md text-tertiary">Quote inquiry logged</p>
+        <p class="font-body text-body-md text-on-surface-variant">Our Kalmeshwar desk will call you shortly. Urgent? Call +91-9225225181.</p>
+        <button type="button" onclick="closeQuoteModal()" class="w-full rounded-full bg-primary py-2.5 font-label text-label-lg text-on-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('hidden');
+      nav.classList.toggle('flex');
+    }
+
+    function openQuoteModal(brandName) {
+      const modal = document.getElementById('quote-modal');
+      document.getElementById('quote-brand').value = brandName || 'General Inquiry';
+      document.getElementById('quote-form').classList.remove('hidden');
+      document.getElementById('quote-success').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuoteModal() {
+      const modal = document.getElementById('quote-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitQuote(e) {
+      e.preventDefault();
+      document.getElementById('quote-form').classList.add('hidden');
+      document.getElementById('quote-success').classList.remove('hidden');
+      document.getElementById('quote-success').classList.add('flex');
+    }
+
+    function filterCatalogMobile(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('#mobile-catalog-accordion .catalog-item').forEach(function(item) {
+        if (!q || item.textContent.toLowerCase().includes(q)) {
+          item.classList.remove('hidden');
+          if (q) item.setAttribute('open', '');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

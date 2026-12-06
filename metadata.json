@@ -1,0 +1,6 @@
+{
+  "name": "AK Industrial Services",
+  "description": "Authorized industrial electrical dealer, contractor, and multi-brand OEM supplier in Kalmeshwar, Nagpur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
