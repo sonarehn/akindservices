@@ -1,27 +1,39 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { useBom } from '../context/BomContext';
 import { CONTACT_INFO } from '../data/catalog';
+import type { PageId } from '../types';
 
 interface QuoteModalProps {
   isOpen: boolean;
   initialBrand: string;
   onClose: () => void;
+  onNavigate?: (page: PageId) => void;
 }
 
-export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
+export function QuoteModal({ isOpen, initialBrand, onClose, onNavigate }: QuoteModalProps) {
+  const { getToken, user } = useAuth();
+  const { addRecentRef } = useBom();
+
   const [brand, setBrand] = useState(initialBrand);
   const [company, setCompany] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     if (isOpen) {
       setBrand(initialBrand || 'General Inquiry');
-      setSubmitted(false);
+      setSubmittedRef(null);
       setErrorMsg('');
+      if (user?.email && !email) {
+        setEmail(user.email);
+      }
     }
-  }, [isOpen, initialBrand]);
+  }, [isOpen, initialBrand, user]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -34,9 +46,9 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const cleanedPhone = phone.replace(/[\s\-()]/g, '');
+    const cleanedPhone = phone.replace(/\D/g, '');
     if (!brand.trim() || !company.trim()) {
       setErrorMsg('Please enter the required brand and company/contact name.');
       return;
@@ -45,8 +57,44 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
       setErrorMsg('Please enter a valid 10-digit mobile or landline number.');
       return;
     }
+
+    setSubmitting(true);
     setErrorMsg('');
-    setSubmitted(true);
+    try {
+      const token = await getToken();
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch('/api/quotes', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          brand: brand.trim(),
+          companyName: company.trim(),
+          contactPhone: phone.trim(),
+          contactEmail: email.trim() || null,
+          notes: notes.trim() || null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to submit quote inquiry.');
+      }
+
+      addRecentRef({
+        referenceCode: data.quote.referenceCode,
+        phone: phone.trim(),
+        type: 'quote',
+        title: brand.trim(),
+      });
+      setSubmittedRef(data.quote.referenceCode);
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Unable to submit quote inquiry right now.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -66,7 +114,7 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
               Request industrial quote
             </h3>
             <p className="font-body text-body-md text-on-surface-variant">
-              Direct response from our Nagpur procurement desk.
+              Saved directly to our Nagpur procurement desk with live reference tracking.
             </p>
           </div>
           <button
@@ -81,8 +129,8 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
           </button>
         </div>
 
-        {submitted ? (
-          <div className="flex flex-col items-start gap-3 py-3">
+        {submittedRef ? (
+          <div className="flex flex-col items-start gap-3 py-2">
             <div className="inline-flex items-center gap-2 text-tertiary font-title text-title-md">
               <span className="material-symbols-outlined" aria-hidden="true">
                 check_circle
@@ -91,17 +139,38 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
             </div>
             <p className="font-body text-body-md text-on-surface-variant">
               Inquiry for <strong className="text-on-surface">{brand}</strong> from{' '}
-              <strong className="text-on-surface">{company}</strong> has been logged. Our Kalmeshwar desk will reach
-              out at <span className="font-mono text-mono-sm tabular-nums">{phone}</span> shortly. For urgent breakdown
-              supply, call {CONTACT_INFO.phoneDisplay}.
+              <strong className="text-on-surface">{company}</strong> has been logged. Your live
+              tracking reference code is:
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-full sm:w-auto rounded-full bg-primary px-6 py-2.5 font-label text-label-lg text-on-primary hover:bg-primary-container transition-colors duration-state-change"
-            >
-              Done
-            </button>
+            <div className="w-full rounded border border-primary/30 bg-surface-container-low px-4 py-2.5 text-center font-mono text-title-lg text-primary tabular-nums">
+              {submittedRef}
+            </div>
+            <p className="font-body text-body-md text-on-surface-variant">
+              Our Kalmeshwar desk will reach out at{' '}
+              <span className="font-mono text-mono-sm tabular-nums">{phone}</span>. Urgent
+              breakdown supply? Call {CONTACT_INFO.phoneDisplay}.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1 w-full sm:w-auto">
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigate('contact');
+                  }}
+                  className="flex-1 sm:flex-initial rounded-full border border-primary/30 bg-surface-container-lowest px-5 py-2.5 font-label text-label-lg text-primary hover:bg-surface-container-low transition-colors"
+                >
+                  Track status
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 sm:flex-initial rounded-full bg-primary px-6 py-2.5 font-label text-label-lg text-on-primary hover:bg-primary-container transition-colors duration-state-change"
+              >
+                Done
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
@@ -162,6 +231,20 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
             </div>
 
             <div className="flex flex-col gap-1.5">
+              <label htmlFor="quote-email" className="font-label text-label-md text-on-surface">
+                Email Address (optional)
+              </label>
+              <input
+                id="quote-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="procurement@company.in"
+                className="rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
               <label htmlFor="quote-notes" className="font-label text-label-md text-on-surface">
                 Part Numbers / Quantity
               </label>
@@ -185,9 +268,10 @@ export function QuoteModal({ isOpen, initialBrand, onClose }: QuoteModalProps) {
               </button>
               <button
                 type="submit"
-                className="w-full sm:w-auto rounded-full bg-primary px-6 py-3 sm:py-2.5 font-label text-label-lg text-on-primary hover:bg-primary-container transition-colors duration-state-change"
+                disabled={submitting}
+                className="w-full sm:w-auto rounded-full bg-primary px-6 py-3 sm:py-2.5 font-label text-label-lg text-on-primary hover:bg-primary-container disabled:opacity-60 transition-colors duration-state-change"
               >
-                Submit quote request
+                {submitting ? 'Submitting...' : 'Submit quote request'}
               </button>
             </div>
           </form>

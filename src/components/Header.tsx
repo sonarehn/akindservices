@@ -10,18 +10,20 @@ interface HeaderProps {
 
 const NAV_ITEMS: { id: PageId; label: string; mobileLabel: string }[] = [
   { id: 'home', label: 'Home', mobileLabel: 'Home' },
-  { id: 'products', label: 'Products', mobileLabel: 'Products & Brands' },
+  { id: 'products', label: 'Products', mobileLabel: 'Products & Stock' },
   { id: 'services', label: 'Services', mobileLabel: 'Engineering Services' },
   { id: 'about', label: 'About', mobileLabel: 'About Us' },
-  { id: 'contact', label: 'Contact', mobileLabel: 'Contact & Quote' },
+  { id: 'contact', label: 'Contact', mobileLabel: 'Contact & Track' },
+  { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Operations Dashboard' },
 ];
 
 const MOBILE_SUBTITLES: Record<PageId, string> = {
   home: 'Nagpur · 441501',
-  products: 'Products & Brands',
+  products: 'Products & Live Stock',
   services: 'Engineering Services',
   about: 'About Us',
-  contact: 'Contact & Quote',
+  contact: 'Contact & Inquiry Tracker',
+  dashboard: 'Operations Dashboard',
 };
 
 export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
@@ -49,7 +51,7 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
     <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface-container-lowest">
       {/* Desktop Header */}
       <div className="hidden md:block mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between gap-6">
+        <div className="flex h-20 items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => handleNavClick('home')}
@@ -68,7 +70,7 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
             </div>
           </button>
 
-          <nav aria-label="Primary" className="flex items-center gap-6 lg:gap-8">
+          <nav aria-label="Primary" className="flex items-center gap-5 lg:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.id;
               return (
@@ -92,7 +94,7 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
           <div className="flex items-center gap-4 shrink-0">
             <a
               href={CONTACT_INFO.phoneHref}
-              className="hidden lg:inline-flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-primary tabular-nums whitespace-nowrap shrink-0"
+              className="hidden xl:inline-flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-primary tabular-nums whitespace-nowrap shrink-0"
             >
               <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
                 call
@@ -102,7 +104,7 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
             <button
               type="button"
               onClick={handlePrimaryCta}
-              className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-on-primary font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span>{currentPage === 'contact' ? 'Send inquiry' : 'Request quote'}</span>
             </button>
@@ -118,14 +120,14 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-2.5 text-left"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-primary text-on-primary font-display text-title-md">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-gradient-to-br from-primary to-[#0A2558] text-on-primary font-display text-title-md border-b-2 border-secondary">
               AK
             </div>
             <div className="flex flex-col">
               <span className="font-title text-title-md text-on-surface leading-tight whitespace-nowrap">
                 {CONTACT_INFO.shortName}
               </span>
-              <span className="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">
+              <span className="font-label text-label-md text-secondary whitespace-nowrap">
                 {MOBILE_SUBTITLES[currentPage]}
               </span>
             </div>

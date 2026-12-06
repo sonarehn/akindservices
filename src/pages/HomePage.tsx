@@ -77,7 +77,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                 fans, and safety gear from Kalmeshwar, Nagpur.
               </p>
 
-              <div className="hidden md:flex flex-wrap items-center gap-4 pt-2">
+              <div className="hidden md:flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => onOpenQuote('Bulk BOM / Plant Supply')}
@@ -88,8 +88,16 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
 
                 <button
                   type="button"
+                  onClick={() => onNavigate('products')}
+                  className="inline-flex items-center justify-center rounded-full border border-secondary/40 bg-surface-container-lowest px-5 py-3 text-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                >
+                  <span>Build live BOM</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={scrollToCategories}
-                  className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-surface-container-lowest px-6 py-3 text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-surface-container-lowest px-5 py-3 text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span>Explore 26 brands</span>
                 </button>

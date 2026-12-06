@@ -10,10 +10,11 @@ interface FooterProps {
 
 const FOOTER_LINKS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'products', label: 'Products & Brands' },
+  { id: 'products', label: 'Products & Live Stock' },
   { id: 'services', label: 'Engineering Services' },
   { id: 'about', label: 'About Us' },
-  { id: 'contact', label: 'Contact Us' },
+  { id: 'contact', label: 'Contact & Track' },
+  { id: 'dashboard', label: 'Operations Dashboard' },
 ];
 
 export function Footer({ currentPage, onNavigate, onOpenQuote }: FooterProps) {
