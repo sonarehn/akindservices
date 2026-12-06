@@ -13,10 +13,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   return (
     <>
       {/* Services Hero */}
-      <section className="border-b border-outline-variant bg-surface">
+      <section className="border-b border-outline-variant bg-gradient-to-br from-[#F7F9FF] via-[#EEF3FC] to-[#FFF6ED]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 flex flex-col gap-4 md:gap-5">
-            <span className="font-label text-label-md text-primary tracking-wider">
+            <span className="font-label text-label-md text-secondary tracking-wider">
               ELECTRICAL ENGINEERING &amp; CONTRACTING
             </span>
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
@@ -30,13 +30,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg shadow-xs hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap"
               >
                 Book site inspection
               </button>
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-3 text-on-surface font-label text-label-lg hover:bg-surface-container-low tabular-nums whitespace-nowrap transition-colors duration-state-change"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-surface-container-lowest px-6 py-3 text-on-surface font-label text-label-lg hover:bg-surface-container-low tabular-nums whitespace-nowrap transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">
                   call
@@ -47,7 +47,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           <div className="hidden lg:block lg:col-span-5">
-            <div className="rounded border border-outline-variant bg-surface-container-lowest p-2">
+            <div className="rounded border border-primary/20 bg-surface-container-lowest p-2.5 shadow-md">
               <ResilientImage
                 src={IMAGE_ASSETS.cablesWarehouse}
                 alt="Industrial power cables and conduits ready for site execution"
@@ -77,7 +77,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             {ENGINEERING_SERVICES.map((service) => (
               <article
                 key={service.id}
-                className="h-full flex flex-col justify-between gap-4 rounded border border-outline-variant bg-surface-container-lowest p-6"
+                className="h-full flex flex-col justify-between gap-4 rounded border border-outline-variant bg-surface-container-lowest p-6 shadow-xs hover:shadow-md hover:border-primary/40 transition-all duration-state-change"
               >
                 <div className="flex flex-col gap-3">
                   <span

@@ -55,14 +55,14 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded shrink-0"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-primary text-on-primary font-display text-title-lg">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-gradient-to-br from-primary to-[#0A2558] text-on-primary font-display text-title-lg border-b-2 border-secondary shadow-xs">
               AK
             </div>
             <div className="flex flex-col">
               <span className="font-title text-title-md text-on-surface leading-tight whitespace-nowrap">
                 {CONTACT_INFO.companyName}
               </span>
-              <span className="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">
+              <span className="font-label text-label-md text-secondary whitespace-nowrap">
                 {CONTACT_INFO.tagline}
               </span>
             </div>

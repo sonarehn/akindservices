@@ -45,12 +45,12 @@ export function ContactPage() {
   };
 
   return (
-    <section className="py-6 md:py-12 lg:py-16 bg-surface">
+    <section className="py-6 md:py-12 lg:py-16 bg-gradient-to-br from-[#F7F9FF] via-[#EEF3FC] to-[#FFF6ED]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         {/* Left: Direct Contacts & Address */}
         <div className="lg:col-span-5 flex flex-col gap-5 md:gap-6">
           <div className="flex flex-col gap-2">
-            <span className="font-label text-label-md text-primary tracking-wider">
+            <span className="font-label text-label-md text-secondary tracking-wider">
               PROCUREMENT &amp; ENGINEERING DESK
             </span>
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
@@ -62,7 +62,7 @@ export function ContactPage() {
             </p>
           </div>
 
-          <div className="rounded border border-outline-variant bg-surface-container-lowest p-4 md:p-6 flex flex-col gap-4">
+          <div className="rounded border border-outline-variant bg-surface-container-lowest p-4 md:p-6 flex flex-col gap-4 shadow-xs">
             <div className="flex items-start gap-3">
               <span className="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">
                 location_on
@@ -93,7 +93,7 @@ export function ContactPage() {
           </div>
 
           {/* Team Direct Lines */}
-          <div className="rounded border border-outline-variant bg-surface-container-lowest p-4 md:p-6 flex flex-col gap-3 md:gap-4">
+          <div className="rounded border border-outline-variant bg-surface-container-lowest p-4 md:p-6 flex flex-col gap-3 md:gap-4 shadow-xs">
             <h2 className="font-title text-title-md text-on-surface">Direct Team Lines</h2>
             <div className="grid grid-cols-2 gap-2.5 md:gap-3">
               {TEAM_LINES.map((line) => (
@@ -116,7 +116,7 @@ export function ContactPage() {
 
         {/* Right: BOM / Contact Form */}
         <div id="inquiry-form" className="lg:col-span-7">
-          <div className="rounded border border-outline-variant bg-surface-container-lowest p-5 md:p-8 flex flex-col gap-5 md:gap-6">
+          <div className="rounded border border-outline-variant bg-surface-container-lowest p-5 md:p-8 flex flex-col gap-5 md:gap-6 shadow-sm">
             <div>
               <h2 className="font-headline text-title-lg md:text-headline-md text-on-surface">
                 Send a Quote or Service Inquiry

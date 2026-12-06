@@ -1,105 +1,106 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0037B0;
+  --color-primary: #103F91;
   --color-on-primary: #FFFFFF;
-  --color-primary-container: #1D4ED8;
+  --color-primary-container: #1D56B8;
   --color-on-primary-container: #FFFFFF;
-  --color-secondary: #A73A00;
+  --color-secondary: #B84308;
   --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #FFDBCE;
-  --color-on-secondary-container: #5A1C00;
-  --color-tertiary: #0F766E;
+  --color-secondary-container: #FFEDD5;
+  --color-on-secondary-container: #6A2404;
+  --color-tertiary: #0D7A6F;
   --color-on-tertiary: #FFFFFF;
-  --color-error: #BA1A1A;
+  --color-accent-gold: #B7791F;
+  --color-error: #B91C1C;
   --color-on-error: #FFFFFF;
-  --color-error-container: #FFDAD6;
-  --color-on-error-container: #93000A;
-  --color-background: #FAF8FF;
-  --color-on-background: #1A1B23;
-  --color-surface: #FAF8FF;
-  --color-surface-dim: #D9D9E5;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #7F1D1D;
+  --color-background: #F7F8FC;
+  --color-on-background: #141B29;
+  --color-surface: #F7F8FC;
+  --color-surface-dim: #E2E7F2;
   --color-surface-bright: #FFFFFF;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F3F2FE;
-  --color-surface-container: #EDEDF9;
-  --color-surface-container-high: #E8E7F3;
-  --color-surface-container-highest: #E2E1ED;
-  --color-on-surface: #1A1B23;
-  --color-on-surface-variant: #434655;
-  --color-outline: #747686;
-  --color-outline-variant: #C4C5D7;
-  --color-inverse-surface: #1A1B23;
-  --color-inverse-on-surface: #F0F0FB;
+  --color-surface-container-low: #EEF2FA;
+  --color-surface-container: #E5ECF7;
+  --color-surface-container-high: #DCE4F2;
+  --color-surface-container-highest: #D2DCF0;
+  --color-on-surface: #141B29;
+  --color-on-surface-variant: #3E4A61;
+  --color-outline: #64748B;
+  --color-outline-variant: #CBD5E1;
+  --color-inverse-surface: #0B1B36;
+  --color-inverse-on-surface: #F1F5FB;
 
-  --font-display: "Space Grotesk", sans-serif;
-  --font-headline: "Space Grotesk", sans-serif;
-  --font-title: "Space Grotesk", sans-serif;
-  --font-body: "Commissioner", sans-serif;
-  --font-label: "Commissioner", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-headline: "Times New Roman", Times, Georgia, serif;
+  --font-title: "Times New Roman", Times, Georgia, serif;
+  --font-body: "Times New Roman", Times, Georgia, serif;
+  --font-label: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Space Mono", "Times New Roman", monospace;
 
   --text-display-lg: 48px;
   --text-display-lg--line-height: 54px;
-  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 700;
 
   --text-display-lg-mobile: 32px;
   --text-display-lg-mobile--line-height: 38px;
-  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--letter-spacing: -0.015em;
   --text-display-lg-mobile--font-weight: 700;
 
   --text-headline-lg: 34px;
   --text-headline-lg--line-height: 40px;
-  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--letter-spacing: -0.015em;
   --text-headline-lg--font-weight: 700;
 
   --text-headline-lg-mobile: 26px;
   --text-headline-lg-mobile--line-height: 32px;
-  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
   --text-headline-lg-mobile--font-weight: 700;
 
   --text-headline-md: 24px;
   --text-headline-md--line-height: 30px;
-  --text-headline-md--letter-spacing: -0.15px;
-  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 700;
 
   --text-title-lg: 20px;
   --text-title-lg--line-height: 26px;
   --text-title-lg--letter-spacing: 0px;
-  --text-title-lg--font-weight: 600;
+  --text-title-lg--font-weight: 700;
 
-  --text-title-md: 16px;
-  --text-title-md--line-height: 22px;
+  --text-title-md: 17px;
+  --text-title-md--line-height: 23px;
   --text-title-md--letter-spacing: 0px;
-  --text-title-md--font-weight: 600;
+  --text-title-md--font-weight: 700;
 
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 24px;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
   --text-body-lg--letter-spacing: 0px;
   --text-body-lg--font-weight: 400;
 
-  --text-body-md: 14px;
-  --text-body-md--line-height: 21px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
   --text-body-md--letter-spacing: 0px;
   --text-body-md--font-weight: 400;
 
-  --text-label-lg: 14px;
+  --text-label-lg: 15px;
   --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.1px;
-  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 700;
 
   --text-label-md: 12px;
   --text-label-md--line-height: 16px;
-  --text-label-md--letter-spacing: 0.2px;
-  --text-label-md--font-weight: 600;
+  --text-label-md--letter-spacing: 0.04em;
+  --text-label-md--font-weight: 700;
 
   --text-mono-sm: 12px;
   --text-mono-sm--line-height: 16px;
   --text-mono-sm--letter-spacing: 0px;
   --text-mono-sm--font-weight: 500;
 
-  --transition-duration-state-change: 120ms;
+  --transition-duration-state-change: 150ms;
   --transition-duration-surface-enter: 220ms;
   --transition-duration-surface-exit: 150ms;
 
@@ -110,6 +111,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-family: "Times New Roman", Times, Georgia, serif;
 }
 
 @media (prefers-reduced-motion: reduce) {

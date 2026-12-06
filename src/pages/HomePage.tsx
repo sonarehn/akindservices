@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BrandLogo } from '../components/BrandLogo';
 import { ResilientImage } from '../components/ResilientImage';
 import {
   CONTACT_INFO,
@@ -52,12 +53,12 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
   return (
     <>
       {/* Split Architectural Hero */}
-      <section className="border-b border-outline-variant bg-surface">
+      <section className="border-b border-outline-variant bg-gradient-to-br from-[#F7F9FF] via-[#EEF3FC] to-[#FFF6ED]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-6 flex flex-col gap-5 md:gap-6">
-              <div className="inline-flex items-center gap-2 self-start rounded-full border border-outline-variant bg-surface-container-low px-3 md:px-3.5 py-1 md:py-1.5">
+              <div className="inline-flex items-center gap-2 self-start rounded-full border border-secondary/30 bg-surface-container-lowest px-3 md:px-3.5 py-1 md:py-1.5 shadow-xs">
                 <span className="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">
                   verified
                 </span>
@@ -80,7 +81,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                 <button
                   type="button"
                   onClick={() => onOpenQuote('Bulk BOM / Plant Supply')}
-                  className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg shadow-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span>Request bulk quote</span>
                 </button>
@@ -88,14 +89,14 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                 <button
                   type="button"
                   onClick={scrollToCategories}
-                  className="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-3 text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="inline-flex items-center justify-center rounded-full border border-primary/30 bg-surface-container-lowest px-6 py-3 text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span>Explore 26 brands</span>
                 </button>
               </div>
 
-              {/* Mobile Hero Visual (matches mobile order) */}
-              <div className="lg:hidden rounded border border-outline-variant bg-surface-container-lowest p-1.5">
+              {/* Mobile Hero Visual */}
+              <div className="lg:hidden rounded border border-outline-variant bg-surface-container-lowest p-1.5 shadow-sm">
                 <ResilientImage
                   src={IMAGE_ASSETS.heroSwitchgear}
                   alt="Modern industrial electrical switchgear cabinets and circuit breakers inside an engineering facility"
@@ -108,7 +109,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
               {/* Key Procurement Metrics */}
               <div className="grid grid-cols-3 gap-3 md:gap-6 pt-3 md:pt-6 border-t border-outline-variant">
                 <div className="flex flex-col gap-0.5 md:gap-1">
-                  <span className="font-headline text-title-lg md:text-headline-md text-on-surface tabular-nums">
+                  <span className="font-headline text-title-lg md:text-headline-md text-primary tabular-nums">
                     26+
                   </span>
                   <span className="font-body text-label-md md:text-body-md text-on-surface-variant">
@@ -116,7 +117,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                   </span>
                 </div>
                 <div className="flex flex-col gap-0.5 md:gap-1">
-                  <span className="font-headline text-title-lg md:text-headline-md text-on-surface tabular-nums">
+                  <span className="font-headline text-title-lg md:text-headline-md text-secondary tabular-nums">
                     14
                   </span>
                   <span className="font-body text-label-md md:text-body-md text-on-surface-variant">
@@ -124,7 +125,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                   </span>
                 </div>
                 <div className="flex flex-col gap-0.5 md:gap-1">
-                  <span className="font-headline text-title-lg md:text-headline-md text-on-surface tabular-nums">
+                  <span className="font-headline text-title-lg md:text-headline-md text-tertiary tabular-nums">
                     441501
                   </span>
                   <span className="font-body text-label-md md:text-body-md text-on-surface-variant">
@@ -136,7 +137,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
 
             {/* Desktop Hero Visual */}
             <div className="hidden lg:block lg:col-span-6">
-              <div className="rounded border border-outline-variant bg-surface-container-lowest p-2">
+              <div className="rounded border border-primary/20 bg-surface-container-lowest p-2.5 shadow-md">
                 <ResilientImage
                   src={IMAGE_ASSETS.heroSwitchgear}
                   alt="Modern industrial electrical switchgear cabinets and circuit breakers inside an engineering facility"
@@ -151,11 +152,11 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
       </section>
 
       {/* Featured Tier-1 Partners */}
-      <section id="featured-brands" className="py-8 md:py-16 border-b border-outline-variant bg-surface-container-low/50">
+      <section id="featured-brands" className="py-8 md:py-16 border-b border-outline-variant bg-surface-container-low/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-5 md:gap-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-1 md:gap-2">
-              <span className="font-label text-label-md text-primary tracking-wider">
+              <span className="font-label text-label-md text-secondary tracking-wider">
                 CORE AUTHORIZED PARTNERS
               </span>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
@@ -178,19 +179,31 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
             {FLAGSHIP_BRANDS.map((brand) => (
               <article
                 key={brand.id}
-                className={`h-full flex-col justify-between gap-3 md:gap-4 rounded border border-outline-variant bg-surface-container-lowest p-4 md:p-6 ${
+                className={`h-full flex-col justify-between gap-3 md:gap-4 rounded border border-outline-variant bg-surface-container-lowest p-4 md:p-6 shadow-xs hover:shadow-md hover:border-primary/40 transition-all duration-state-change ${
                   brand.showOnMobileHome ? 'flex' : 'hidden md:flex'
                 }`}
               >
                 <div className="flex flex-col gap-3 md:gap-4">
-                  <header className="flex items-start justify-between gap-4">
-                    <div className="flex flex-col gap-0.5 md:gap-1">
-                      <h3 className="font-title text-title-md md:text-title-lg text-on-surface">
-                        {brand.name}
-                      </h3>
-                      <p className="font-label text-label-md text-primary">{brand.subtitle}</p>
+                  <header className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex items-center -space-x-2 shrink-0">
+                        {brand.id === 'bajaj-crompton' ? (
+                          <>
+                            <BrandLogo brandKey="bajaj" size="md" />
+                            <BrandLogo brandKey="crompton" size="md" />
+                          </>
+                        ) : (
+                          <BrandLogo brandKey={brand.name} size="md" />
+                        )}
+                      </div>
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <h3 className="font-title text-title-md md:text-title-lg text-on-surface leading-snug">
+                          {brand.name}
+                        </h3>
+                        <p className="font-label text-label-md text-primary">{brand.subtitle}</p>
+                      </div>
                     </div>
-                    <span className="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2 md:px-2.5 py-0.5 md:py-1 rounded shrink-0">
+                    <span className="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant/60 px-2 md:px-2.5 py-0.5 md:py-1 rounded shrink-0">
                       {brand.specBadge}
                     </span>
                   </header>
@@ -202,7 +215,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                   <button
                     type="button"
                     onClick={() => onOpenQuote(brand.inquiryTopic)}
-                    className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors"
                   >
                     <span>Inquire brand</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -281,7 +294,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
               </button>
             </div>
           ) : (
-            <div className="divide-y divide-outline-variant rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
+            <div className="divide-y divide-outline-variant rounded border border-outline-variant bg-surface-container-lowest overflow-hidden shadow-xs">
               {filteredCategories.map((cat) => {
                 const isOpen = normalizedQuery ? true : Boolean(openCategories[cat.id]);
                 return (
@@ -303,7 +316,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                         </span>
                         <span className="hidden md:inline">{cat.title}</span>
                         <span className="md:hidden">{cat.mobileTitle}</span>
-                        <span className="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-2.5 py-0.5 rounded shrink-0">
+                        <span className="hidden sm:inline-block font-mono text-mono-sm text-primary bg-surface-container-low px-2.5 py-0.5 rounded shrink-0">
                           {cat.countLabel}
                         </span>
                       </div>
@@ -318,18 +331,19 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                     </button>
 
                     {isOpen && (
-                      <div className="border-t border-outline-variant px-4 md:px-6 py-4 md:py-5 bg-surface-container-low/40 flex flex-col gap-3 md:gap-4">
+                      <div className="border-t border-outline-variant px-4 md:px-6 py-4 md:py-5 bg-surface-container-low/50 flex flex-col gap-3 md:gap-4">
                         <p className="hidden md:block font-body text-body-md text-on-surface-variant">
                           {cat.description}
                         </p>
-                        <div className="flex flex-wrap gap-2 md:gap-2.5">
+                        <div className="flex flex-wrap gap-2.5">
                           {cat.brands.map((b) => (
                             <button
                               key={b.label}
                               type="button"
                               onClick={() => onOpenQuote(b.inquiryTopic)}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface-container-lowest px-3 md:px-4 py-1 md:py-1.5 font-label text-label-md md:text-label-lg text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change"
+                              className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest pl-1.5 pr-3.5 py-1.5 font-label text-label-md md:text-label-lg text-on-surface shadow-xs hover:border-primary hover:text-primary transition-all duration-state-change"
                             >
+                              <BrandLogo brandKey={b.label} size="sm" />
                               <span className="hidden md:inline">{b.label}</span>
                               <span className="md:hidden">{b.mobileLabel}</span>
                             </button>
@@ -346,11 +360,11 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
       </section>
 
       {/* Engineering & Supply Capabilities */}
-      <section id="capabilities" className="py-8 md:py-16 border-b border-outline-variant bg-surface-container-low/40">
+      <section id="capabilities" className="py-8 md:py-16 border-b border-outline-variant bg-surface-container-low/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-5 md:gap-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-1 md:gap-2 max-w-2xl">
-              <span className="font-label text-label-md text-primary tracking-wider">
+              <span className="font-label text-label-md text-secondary tracking-wider">
                 ENGINEERING &amp; PROCUREMENT
               </span>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
@@ -370,7 +384,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
-            <article className="rounded border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col">
+            <article className="rounded border border-outline-variant bg-surface-container-lowest overflow-hidden flex flex-col shadow-xs">
               <ResilientImage
                 src={IMAGE_ASSETS.cablesWarehouse}
                 alt="Industrial power cables and conduits organized in warehouse"
@@ -389,13 +403,13 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                     dispatch from Kalmeshwar.
                   </p>
                 </div>
-                <span className="font-mono text-mono-sm text-primary pt-2">
+                <span className="font-label text-label-md text-tertiary pt-2">
                   Same-day quote turnaround
                 </span>
               </div>
             </article>
 
-            <article className="hidden md:flex rounded border border-outline-variant bg-surface-container-lowest overflow-hidden flex-col">
+            <article className="hidden md:flex rounded border border-outline-variant bg-surface-container-lowest overflow-hidden flex-col shadow-xs">
               <ResilientImage
                 src={IMAGE_ASSETS.safetyToolsBench}
                 alt="Industrial power tools and safety gear on engineering workbench"
@@ -413,7 +427,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
                     AI surveillance, we equip industrial sites across Nagpur and Vidarbha.
                   </p>
                 </div>
-                <span className="font-mono text-mono-sm text-primary pt-2">
+                <span className="font-label text-label-md text-tertiary pt-2">
                   Genuine OEM warranty
                 </span>
               </div>
@@ -422,18 +436,18 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
         </div>
       </section>
 
-      {/* Direct Contact Banner (Desktop & Tablet) */}
+      {/* Executive Direct Contact Banner (Desktop & Tablet) */}
       <section id="contact" className="hidden md:block py-16 bg-surface">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="rounded border border-outline-variant bg-surface-container-lowest p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded border border-primary/30 bg-gradient-to-r from-[#0B1B36] via-[#102A54] to-[#163B70] text-inverse-on-surface p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-md">
             <div className="lg:col-span-7 flex flex-col gap-3">
-              <span className="font-label text-label-md text-secondary tracking-wider">
+              <span className="font-label text-label-md text-[#FBBF24] tracking-wider">
                 DIRECT PROCUREMENT DESK
               </span>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-white">
                 Need pricing or stock availability today?
               </h2>
-              <p className="font-body text-body-lg text-on-surface-variant text-pretty">
+              <p className="font-body text-body-lg text-inverse-on-surface/85 text-pretty">
                 Visit our Kalmeshwar office beside Union Bank of India, Katol Road, or call our
                 procurement desk directly for immediate dispatch quotes.
               </p>
@@ -441,7 +455,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-4">
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary tabular-nums whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-on-secondary font-label text-label-lg shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBBF24] tabular-nums whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   call
@@ -452,7 +466,7 @@ export function HomePage({ onNavigate, onOpenQuote }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onOpenQuote('Direct Procurement Inquiry')}
-                className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-[#0B1B36] font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-[#EEF2FA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap"
               >
                 <span>Send BOM inquiry</span>
               </button>

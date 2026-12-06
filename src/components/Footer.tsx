@@ -1,3 +1,4 @@
+import { BrandLogo } from './BrandLogo';
 import { CONTACT_INFO, KEY_PARTNER_TAGS } from '../data/catalog';
 import type { PageId } from '../types';
 
@@ -18,26 +19,30 @@ const FOOTER_LINKS: { id: PageId; label: string }[] = [
 export function Footer({ currentPage, onNavigate, onOpenQuote }: FooterProps) {
   return (
     <>
-      {/* Desktop Footer (also visible on mobile Home as compact inverse section, or across desktop) */}
       <footer className="bg-inverse-surface text-inverse-on-surface border-t border-outline-variant">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 md:pb-10 border-b border-outline/30">
             <div className="md:col-span-4 flex flex-col gap-3">
-              <span className="font-title text-title-lg text-inverse-on-surface">
-                {CONTACT_INFO.companyName}
-              </span>
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-primary text-on-primary font-display text-title-md border-b-2 border-secondary">
+                  AK
+                </div>
+                <span className="font-title text-title-lg text-inverse-on-surface">
+                  {CONTACT_INFO.companyName}
+                </span>
+              </div>
               <p className="font-body text-body-md text-inverse-on-surface/80 text-pretty">
                 {CONTACT_INFO.address}
               </p>
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="font-mono text-mono-sm text-inverse-on-surface tabular-nums hover:underline self-start"
+                className="font-body text-body-md font-bold text-[#FBBF24] tabular-nums hover:underline self-start"
               >
                 Tel: {CONTACT_INFO.phoneDisplay}
               </a>
             </div>
 
-            <div className="md:col-span-4 flex flex-col gap-3">
+            <div className="md:col-span-3 flex flex-col gap-3">
               <span className="font-label text-label-md text-inverse-on-surface/70 tracking-wider">
                 NAVIGATION
               </span>
@@ -47,7 +52,7 @@ export function Footer({ currentPage, onNavigate, onOpenQuote }: FooterProps) {
                     key={link.id}
                     type="button"
                     onClick={() => onNavigate(link.id)}
-                    className="font-body text-body-md text-inverse-on-surface/90 hover:underline text-left"
+                    className="font-body text-body-md text-inverse-on-surface/90 hover:text-[#FBBF24] hover:underline text-left transition-colors"
                   >
                     {link.label}
                   </button>
@@ -55,19 +60,20 @@ export function Footer({ currentPage, onNavigate, onOpenQuote }: FooterProps) {
               </div>
             </div>
 
-            <div className="md:col-span-4 flex flex-col gap-3">
+            <div className="md:col-span-5 flex flex-col gap-3">
               <span className="font-label text-label-md text-inverse-on-surface/70 tracking-wider">
-                KEY PARTNERS
+                KEY AUTHORIZED PARTNERS
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {KEY_PARTNER_TAGS.map((partner) => (
                   <button
                     key={partner}
                     type="button"
                     onClick={() => onOpenQuote(partner)}
-                    className="font-mono text-mono-sm border border-outline/40 px-2.5 py-1 rounded hover:border-inverse-on-surface transition-colors"
+                    className="inline-flex items-center gap-2 rounded border border-white/15 bg-white/5 px-2.5 py-2 text-left font-body text-body-md text-inverse-on-surface hover:bg-white/10 hover:border-[#FBBF24]/60 transition-colors"
                   >
-                    {partner}
+                    <BrandLogo brandKey={partner} size="sm" />
+                    <span className="truncate">{partner}</span>
                   </button>
                 ))}
               </div>
@@ -78,7 +84,7 @@ export function Footer({ currentPage, onNavigate, onOpenQuote }: FooterProps) {
             <p className="font-body text-body-md text-inverse-on-surface/70">
               © 2026 {CONTACT_INFO.companyName}. All Rights Reserved.
             </p>
-            <span className="font-mono text-mono-sm text-inverse-on-surface/70">
+            <span className="font-body text-body-md text-inverse-on-surface/70">
               {CONTACT_INFO.locationTag}
             </span>
           </div>
